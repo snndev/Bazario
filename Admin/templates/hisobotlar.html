@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Uzum Market — O‘zbekistondagi Internet-do'kon va Marketpleys" </title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg border-r border-gray-200 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-200">
+                <a href="{% url 'home' %}" class="flex items-center">
+                    <svg version="1.0" xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 0 350 103"
+                        preserveAspectRatio="xMidYMid meet">
+                        <g fill="#ffffff">
+                            <path
+                                d="M0 51.50 l0 -51.50 175 0 175 0 0 51.50 0 51.50 -175 0 -175 0 0 -51.50z m30.55 29.95 c1.85 -2 1.85 -3 -0.10 -4.90 -2.80 -2.80 -6.70 -1.45 -6.70 2.35 0 3.90 4.10 5.45 6.80 2.55z m33.45 0.50 c1.75 -1.45 1.75 -4.65 0 -6 -1.90 -1.40 -3.85 -1.20 -5.55 0.60 -1.80 1.90 -1.80 2.75 -0.10 4.85 1.60 1.90 3.75 2.10 5.65 0.55z m81.70 -3.45 c1.50 -0.60 3 -1.35 3.30 -1.75 0.35 -0.45 1.45 -0.75 2.55 -0.75 1.75 0 1.95 0.15 1.95 1.25 0 1.20 0.10 1.25 3.50 1.25 l3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 0.80 -0.35 1 -1.80 1 -1 0 -2.40 -0.40 -3.10 -0.90 -4.45 -3.10 -9.75 -2.60 -14.25 1.40 -6.40 5.60 -6.50 14.45 -0.30 20.50 1.90 1.85 6.10 3.90 8.05 3.95 0.50 0.05 2.10 -0.40 3.60 -0.95z m71.45 0 c1.50 -0.55 3.10 -1.45 3.60 -2 0.55 -0.60 1.55 -1 2.60 -1 1.50 0 1.65 0.15 1.65 1.50 l0 1.50 3.50 0 3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 1.50 -2.65 1.30 -6.20 -0.50 -3.65 -1.85 -6 -1.90 -9.55 -0.25 -4.90 2.35 -8.20 7.25 -8.25 12.20 0 5.80 2.75 10.30 8 12.90 3.80 1.90 4.55 2 8.15 0.65z m90.80 -0.30 c3.25 -1.10 7.55 -4.80 9 -7.85 1.35 -2.75 1.35 -6.85 0.10 -9.60 -2.25 -4.85 -8.15 -8.70 -13.95 -9.10 -9.65 -0.70 -18.65 8.10 -16.65 16.20 0.85 3.25 3.20 6.40 6.30 8.45 4.85 3.25 9.40 3.80 15.20 1.90z m-194.40 -0.25 c3.40 -1.10 4.85 -1.95 6.85 -4.15 5.25 -5.70 3.50 -13.40 -3.65 -16.35 -2.50 -1.05 -2.75 -1.30 -2.75 -2.65 0 -1.15 0.40 -1.80 1.45 -2.55 0.85 -0.50 1.90 -1.75 2.45 -2.75 2.95 -5.40 0.95 -10.90 -5 -13.55 -2.40 -1.05 -3.50 -1.20 -11.25 -1.35 l-8.65 -0.20 0 22.05 0 22.05 9.45 0 c5.45 0 10.10 -0.25 11.10 -0.55z m81.45 -1.70 l0 -2.25 -6.25 0 -6.25 0 0 -2.15 c0 -1.85 0.65 -3.10 5.75 -10.75 l5.75 -8.60 -12 0 -12 0 0 2.25 0 2.25 6 0 6 0 0 1.45 c0 1.05 -1.85 4.15 -6.25 10.75 l-6.30 9.30 12.80 0 12.75 0 0 -2.25z m54.50 -5.70 c0 -8.25 0.30 -10 2.10 -11.90 0.95 -1 1.55 -1.15 5.40 -1.15 l4.35 0 1.30 -2.45 1.25 -2.50 -1.50 -0.50 c-0.85 -0.30 -1.95 -0.55 -2.50 -0.55 -1.35 0 -4.45 1.70 -5.85 3.20 -0.85 0.90 -1.75 1.30 -2.90 1.30 -1.55 0 -1.65 -0.10 -1.65 -1.75 l0 -1.80 -3.60 0.15 -3.65 0.15 -0.15 12.90 -0.10 12.85 3.75 0 3.75 0 0 -7.95z m28.50 -5.05 l0 -13 -3.50 0 -3.50 0 0 13 0 13 3.50 0 3.50 0 0 -13z m-236.95 2.95 c3.65 -0.30 10.75 -0.70 15.65 -0.85 5.95 -0.25 9.05 -0.55 9.15 -0.90 0.35 -1.10 -3.30 -1.15 -19.35 -0.10 -8.95 0.60 -17.10 0.90 -18.10 0.70 l-1.90 -0.35 0 -2.70 0 -2.70 2.15 -0.30 c8.05 -1.10 34.70 -4.25 35.90 -4.25 2.70 0 3.15 -1.05 5.45 -12.80 1.15 -6 2.15 -12.05 2.20 -13.40 0.05 -2.30 -0.05 -2.50 -1.45 -2.90 -0.80 -0.25 -12.65 -0.40 -26.25 -0.35 l-24.75 0.10 -1.60 -4.60 c-0.90 -2.60 -1.75 -4.80 -1.90 -5 -0.20 -0.15 -2.25 -0.40 -4.55 -0.50 -3.55 -0.10 -4.40 0 -5.25 0.75 -0.90 0.85 -0.90 0.85 0 1.50 0.50 0.35 2.65 0.70 4.80 0.80 l3.90 0.15 0.90 3 c0.45 1.65 2.90 9.80 5.40 18.10 4.65 15.55 5.15 18.10 3.85 21.20 -0.80 2.10 -0.60 2.80 1.40 4.55 1.85 1.60 3.70 1.70 14.35 0.85z m236.60 -27.55 c1.75 -2.05 1.70 -2.65 -0.35 -4.70 -2.10 -2.10 -3.25 -2.15 -5.55 -0.15 -2.20 1.95 -2.20 3.10 0 5.30 2.10 2.10 3.75 2 5.90 -0.45z" />
+                            <path
+                                d="M139.75 72.40 c-3.70 -2.90 -3.70 -10.40 0 -13.90 1.20 -1.10 1.75 -1.25 5.40 -1.25 4.45 0 5.75 0.55 7.40 3.10 1.20 1.75 1.30 7.50 0.20 9.65 -1.45 2.80 -2.95 3.50 -7.50 3.50 -3.45 0 -4.35 -0.15 -5.50 -1.10z" />
+                            <path
+                                d="M211.05 72.20 c-1.85 -1.55 -2.75 -4.45 -2.45 -8.10 0.45 -5 3.45 -7.35 9 -6.90 5.50 0.40 7.40 2.45 7.40 7.95 0 3.75 -0.75 5.70 -2.80 7.30 -1.10 0.85 -2.05 1.05 -5.50 1.05 -3.70 0 -4.30 -0.15 -5.65 -1.30z" />
+                            <path
+                                d="M297 72.70 c-2.10 -1.30 -3 -3.40 -3 -7 0 -3.80 1.20 -6.60 3.30 -7.70 2.15 -1.20 8.30 -1 10.05 0.30 4.15 3 4.25 11.25 0.20 14.15 -1.85 1.35 -8.55 1.50 -10.55 0.25z" />
+                            <path
+                                d="M101.10 66.45 l0.15 -7.20 4.65 0.05 c7.50 0.15 9.10 1.35 9.10 6.95 0 1.85 -0.25 3.75 -0.55 4.35 -0.85 1.55 -3.70 2.45 -8.80 2.75 l-4.70 0.30 0.15 -7.20z" />
+                            <path
+                                d="M101.25 52.40 c-0.15 -0.40 -0.20 -3.40 -0.15 -6.65 0.15 -6.95 0 -6.75 5.55 -5.75 3 0.55 3.55 0.80 4.40 2.20 1.80 2.95 0.95 8.45 -1.60 9.80 -0.55 0.30 -2.55 0.70 -4.45 0.85 -2.75 0.25 -3.55 0.15 -3.75 -0.45z" />
+                            <path
+                                d="M27.50 54.45 c-0.55 -2.05 -1.35 -4.75 -1.75 -6.05 -0.40 -1.30 -0.75 -3 -0.75 -3.85 0 -0.80 -0.20 -1.55 -0.40 -1.65 -0.65 -0.25 -3.10 -8.60 -3.10 -10.60 l0 -1.80 24 0 24 0 0 1.60 c0 2.20 -1.65 10.60 -2.10 10.80 -0.20 0.10 -0.40 1.10 -0.40 2.20 0 1.55 -0.95 8.20 -1.25 8.75 -0.20 0.45 -25.35 3.50 -32.85 4 l-4.30 0.30 -1.10 -3.70z" />
+                        </g>
+                        <g fill="#00bf63">
+                            <path
+                                d="M25.50 84.60 c-1.80 -0.80 -2.90 -1.95 -3.50 -3.70 -0.55 -1.55 -0.55 -2.20 0 -3.85 1.40 -4.25 6.70 -5.25 10.05 -1.95 2.90 2.90 1.50 8.30 -2.45 9.40 -2.10 0.55 -3 0.60 -4.10 0.10z" />
+                            <path
+                                d="M59 84.65 c-0.40 -0.15 -1.35 -1 -2.10 -1.85 -2.70 -3.05 -1.45 -8.05 2.35 -9.30 3.40 -1.10 6.70 0.40 7.75 3.50 0.80 2.45 0.05 5.25 -1.75 6.65 -1.25 0.90 -5 1.55 -6.25 1z" />
+                            <path
+                                d="M137.15 79.95 c-10.30 -3.95 -12.75 -19.05 -4.35 -26.45 4.75 -4.15 12.45 -4.75 17.30 -1.40 1.65 1.15 1.90 1.15 1.90 -0.10 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.55 -5.10 -0.15 c-5 -0.15 -5.15 -0.20 -5 -1.25 0.20 -1.30 -0.50 -1.50 -1.40 -0.40 -0.95 1.15 -5.85 2.75 -8.40 2.70 -1.30 0 -3.50 -0.45 -4.95 -1z m12.05 -9 c3.80 -3 3.70 -8.60 -0.20 -11.30 -0.65 -0.45 -2.20 -0.80 -3.80 -0.85 -2.25 0 -2.90 0.20 -4.10 1.35 -3.20 3.05 -3.20 7.90 -0.05 10.55 2 1.70 6.15 1.85 8.15 0.25z" />
+                            <path
+                                d="M207.50 79.35 c-3.55 -1.75 -6.45 -5 -7.45 -8.35 -0.90 -3.05 -0.70 -9.90 0.40 -12.30 3.50 -7.65 12.50 -10.95 19.85 -7.20 1.60 0.80 3 1.50 3.10 1.50 0.05 0 0.10 -0.45 0.10 -1 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.50 -5 0 -5 0 0 -1.60 0 -1.55 -1.20 1.10 c-1.70 1.60 -5.95 3.05 -8.95 3.05 -1.95 0 -3.45 -0.40 -5.85 -1.65z m13.20 -8.40 c3.75 -2.95 3.70 -8.60 -0.15 -11.30 -1.70 -1.15 -5.70 -1.10 -7.40 0.15 -3.55 2.60 -4 7.45 -0.90 10.55 1.45 1.45 1.95 1.65 4.40 1.65 2 0 3.05 -0.25 4.05 -1.05z" />
+                            <path
+                                d="M296.35 80.25 c-5.45 -1.55 -10.15 -6.10 -11.40 -10.95 -1.85 -7.30 1.70 -14.30 9 -17.75 2.50 -1.15 3.40 -1.30 8.30 -1.30 5 0 5.75 0.15 8.30 1.35 3.35 1.65 6.70 4.90 8 7.65 1.35 2.95 1.30 9.70 -0.10 12.60 -1.45 3 -5.75 6.75 -9 7.85 -3.50 1.20 -10 1.45 -13.10 0.55z m9.85 -9.45 c1.90 -1.40 3 -4.30 2.60 -6.60 -1.15 -6.10 -9.55 -7.55 -12.35 -2.10 -1.75 3.40 -0.85 7.30 2.05 9.10 1.95 1.20 5.85 1.05 7.70 -0.40z" />
+                            <path
+                                d="M91.50 56.45 l0 -23.50 10.15 0.15 c9.35 0.15 10.30 0.25 12.75 1.35 4.85 2.20 7 6.05 6.40 11.75 -0.35 3.40 -1.75 6.20 -3.80 7.55 l-1.45 1 2.85 1.30 c4.70 2.10 6.60 5.20 6.60 10.70 0 3.75 -0.85 6.10 -3.10 8.55 -3.80 4.15 -6.15 4.70 -19.45 4.70 l-10.95 0 0 -23.55z m19.30 14.30 c1.95 -0.80 2.70 -2.05 2.70 -4.50 0 -3.65 -2.10 -5.15 -7.50 -5.40 l-3.25 -0.10 -0.15 5.70 -0.15 5.70 3.35 -0.35 c1.85 -0.20 4.05 -0.65 5 -1.05z m-2.70 -20.30 c1.05 -0.55 2.40 -3 2.40 -4.30 0 -0.50 -0.45 -1.60 -0.95 -2.45 -0.75 -1.25 -1.45 -1.65 -3.60 -2.10 -1.50 -0.25 -2.85 -0.40 -3.05 -0.25 -0.50 0.25 -0.50 9.35 -0.05 9.85 0.45 0.40 4 -0.10 5.25 -0.75z" />
+                            <path
+                                d="M166.50 79.65 c0 -0.25 3.15 -5.05 6.95 -10.75 l6.95 -10.40 -5.95 0 -5.95 0 0 -3.75 0 -3.75 14.50 0 14.50 0 -6.55 9.85 c-3.65 5.40 -6.70 10.25 -6.85 10.80 -0.20 0.85 0.15 0.90 5.45 0.85 3.15 -0.05 6 -0.05 6.35 -0.05 0.40 0.05 0.60 1.15 0.60 3.80 l0 3.75 -15 0 c-8.25 0 -15 -0.15 -15 -0.35z" />
+                            <path
+                                d="M240.60 65.65 l0.15 -14.40 5.15 -0.15 5.10 -0.15 0 1.90 0 1.85 1.65 -1.55 c2.35 -2.25 4.45 -3.15 7.35 -3.15 2.75 0 6 1.10 6 2.05 0 0.35 -0.80 2.25 -1.75 4.25 -1.65 3.45 -2.75 4.40 -3.50 3.20 -0.15 -0.25 -1.70 -0.50 -3.45 -0.50 -2.60 0 -3.30 0.20 -4.20 1.15 -1.80 1.90 -2.10 3.65 -2.10 11.90 l0 7.95 -5.25 0 -5.25 0 0.10 -14.35z" />
+                            <path
+                                d="M269.20 79.20 c0.15 -0.45 0.30 -6.95 0.30 -14.50 l0 -13.70 5 0 5 0 0 14.50 0 14.50 -5.30 0 c-4.65 0 -5.25 -0.10 -5 -0.80z" />
+                            <path
+                                d="M25.10 69.05 c-2.10 -1.80 -2.55 -4.15 -1.35 -7.50 l0.90 -2.45 -4.60 -15.45 c-2.55 -8.45 -5.05 -16.75 -5.50 -18.40 l-0.90 -3 -3.70 -0.15 c-4.70 -0.15 -5.95 -0.75 -5.95 -2.85 0 -2.90 1.15 -3.35 7.65 -3.15 3.20 0.05 5.90 0.30 6.10 0.45 0.15 0.20 1 2.40 1.90 4.95 l1.60 4.60 24.50 -0.05 c13.50 -0.05 25.25 0.05 26.15 0.25 3.20 0.65 3.20 0.35 -0.50 19.65 -2.20 11.50 -2.65 12.55 -5.35 12.55 -1.20 0 -27.85 3.15 -35.90 4.25 -1.85 0.25 -2.15 0.50 -2.15 1.50 0 0.95 0.35 1.25 1.65 1.50 0.85 0.15 8.25 -0.15 16.35 -0.75 17.30 -1.20 20.15 -1.20 21.65 0.05 1.05 0.85 1.05 0.95 0.35 2.30 l-0.80 1.40 -8.95 0.35 c-4.95 0.15 -12.05 0.55 -15.70 0.85 -3.70 0.30 -8.80 0.55 -11.25 0.55 -4.25 -0.05 -4.65 -0.15 -6.20 -1.45z m9.80 -12.85 l2.60 -0.35 0 -5.55 0 -5.55 -5.50 0 c-4.70 0 -5.45 0.10 -5.20 0.75 0.15 0.40 0.55 1.55 0.80 2.50 0.25 0.95 0.90 3.25 1.45 5.15 1.10 3.70 0.90 3.60 5.85 3.05z m10.15 -1.20 c2.30 -0.30 4.95 -0.65 5.85 -0.80 l1.60 -0.25 0 -4.60 0 -4.60 -6.10 0 -6.10 0.05 -0.10 5.35 c-0.05 2.95 0.05 5.35 0.25 5.35 0.20 0 2.30 -0.25 4.60 -0.50z m15.70 -2 c1.90 -0.30 3.50 -0.60 3.50 -0.65 0.15 -0.20 1.25 -6.75 1.25 -7.15 0 -0.45 -10 -0.65 -10 -0.20 -0.40 8.25 -0.35 9 0.70 8.75 0.60 -0.15 2.60 -0.50 4.55 -0.75z m-23.25 -15.95 l0 -4.80 -7.30 -0.05 c-6.35 0 -7.25 0.10 -7.05 0.75 1.85 6.45 2.65 8.55 3.30 8.70 0.45 0.10 3.10 0.20 5.95 0.20 l5.10 0 0 -4.80z m15 0 l0 -4.80 -6.15 -0.05 -6.15 -0.05 -0.05 4.90 0 4.90 6.20 -0.05 6.15 -0.05 0 -4.80z m11.80 4.65 l2 -0.30 0.60 -3.55 c0.35 -2 0.75 -4.05 0.90 -4.65 0.25 -1 0.10 -1.05 -6.15 -1.05 l-6.40 0 0 4.90 -0.05 4.85 3.55 0.05 c1.90 0 4.40 -0.15 5.55 -0.25z" />
+                            <path
+                                d="M270.25 42.85 c-1.55 -1.55 -1.75 -2.05 -1.75 -4.20 0 -2.05 0.25 -2.70 1.40 -3.80 2.90 -2.75 6.90 -2.65 9.30 0.20 1.85 2.15 1.80 5.15 -0.10 7.40 -1.25 1.50 -1.75 1.75 -4.25 1.95 -2.70 0.20 -2.90 0.15 -4.60 -1.55z" />
+                        </g>
+                    </svg>
+                </a>
+            </div>
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="{% url 'dashboard' %}" data-readdy="true"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-dashboard-line"></i>
+                    </div>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="{% url 'mahsulotlar' %}"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-box-3-line"></i>
+                    </div>
+                    <span class="font-medium">Mahsulotlar</span>
+                </a>
+                <a href="{% url 'buyurtmalar' %}"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-shopping-cart-line"></i>
+                    </div>
+                    <span class="font-medium">Buyurtmalar</span>
+                </a>
+                <a href="{% url 'mijozlar' %}" data-readdy="true"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <span class="font-medium">Mijozlar</span>
+                </a>
+
+                <a href="{% url 'hisobotlar' %}"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-primary text-white">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-bar-chart-line"></i>
+                    </div>
+                    <span class="font-medium">Hisobotlar</span>
+                </a>
+
+            </nav>
+        </div>
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Navbar -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Hisobotlar</h2>
+                        <!-- Date Range Filter -->
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <button
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center space-x-2 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="dateRangeFilter">
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-calendar-line"></i>
+                                    </div>
+                                    <span>So'nggi 30 kun</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                                <div class="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10 hidden"
+                                    id="dateRangeDropdown">
+                                    <div class="py-1">
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">Bugun</button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">Kecha</button>
+                                        <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">So'nggi 7
+                                            kun</button>
+                                        <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">So'nggi 30
+                                            kun</button>
+                                        <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">So'nggi 3
+                                            oy</button>
+                                        <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50">So'nggi
+                                            yil</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
+                                title="Ma'lumotlarni yangilash">
+                                <div class="w-5 h-5 flex items-center justify-center">
+                                    <i class="ri-refresh-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-notification-line"></i>
+                            </div>
+                            <span
+                                class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-settings-line"></i>
+                            </div>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=40&height=40&seq=admin-avatar&orientation=squarish"
+                                alt="Admin" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ request.user.username }}</p>
+                                <p class="text-sm text-gray-500">Administrator</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'logout' %}">
+                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                <div class="w-5 h-5 flex items-center justify-center">
+                                    <i class="ri-logout-box-line"></i>
+                                </div>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            <!-- Main Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <!-- Statistics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Umumiy daromad</p>
+                                <p class="text-2xl font-bold text-gray-900">124,560,000</p>
+                                <p class="text-sm text-green-600 mt-1">+12.5% o'sish</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-money-dollar-circle-line text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Buyurtmalar soni</p>
+                                <p class="text-2xl font-bold text-gray-900">2,847</p>
+                                <p class="text-sm text-green-600 mt-1">+8.2% o'sish</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-shopping-cart-line text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Mijozlar soni</p>
+                                <p class="text-2xl font-bold text-gray-900">4,562</p>
+                                <p class="text-sm text-orange-600 mt-1">+127 yangi</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-user-line text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Mahsulotlar soni</p>
+                                <p class="text-2xl font-bold text-gray-900">1,234</p>
+                                <p class="text-sm text-purple-600 mt-1">+45 yangi</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-box-3-line text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Export Controls -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200 mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="font-medium text-gray-900">Hisobotni eksport qilish</h3>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center space-x-2 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-file-pdf-line"></i>
+                                </div>
+                                <span>PDF</span>
+                            </button>
+                            <button
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-file-excel-line"></i>
+                                </div>
+                                <span>Excel</span>
+                            </button>
+                            <button
+                                class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-file-text-line"></i>
+                                </div>
+                                <span>CSV</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Revenue Chart -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Daromadlar dinamikasi</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                                <span class="text-sm text-gray-600">Daromad (mln so'm)</span>
+                            </div>
+                        </div>
+                        <div id="revenueChart" class="h-80"></div>
+                    </div>
+                    <!-- Orders Chart -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Buyurtmalar statistikasi</h3>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-sm text-gray-600">Yakunlangan</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                                    <span class="text-sm text-gray-600">Jarayonda</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ordersChart" class="h-80"></div>
+                    </div>
+                </div>
+                <!-- Second Row Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Top Products Chart -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Top mahsulotlar</h3>
+                        </div>
+                        <div id="topProductsChart" class="h-80"></div>
+                    </div>
+                    <!-- Customer Growth Chart -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Mijozlar o'sishi</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                <span class="text-sm text-gray-600">Yangi mijozlar</span>
+                            </div>
+                        </div>
+                        <div id="customerGrowthChart" class="h-80"></div>
+                    </div>
+                </div>
+                <!-- Tables Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Recent Orders Table -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">So'nggi buyurtmalar</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Buyurtma ID</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Mijoz</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Summa</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">#ORD-2024-156</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Dilshod Umarov</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">2,450,000 so'm</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Yetkazilgan</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">#ORD-2024-155</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Malika Nazarova</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">1,890,000 so'm</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-medium bg-orange-100 text-orange-800 rounded-full">Jarayonda</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">#ORD-2024-154</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Bobur Rahimov</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">3,200,000 so'm</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Yetkazilgan</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">#ORD-2024-153</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Nigora Saidova</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">1,650,000 so'm</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Yetkazilgan</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">#ORD-2024-152</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">Jasur Toshmatov</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">980,000 so'm</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">Bekor
+                                                qilingan</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Top Customers Table -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">Top mijozlar reytingi</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Mijoz</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                            Buyurtmalar</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Jami
+                                            summa</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=32&height=32&seq=top-customer-1&orientation=squarish"
+                                                    alt="Gulnora Abdullayeva" class="w-8 h-8 rounded-full object-cover">
+                                                <span class="text-sm font-medium text-gray-900">Gulnora
+                                                    Abdullayeva</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">67</td>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">15,890,000 so'm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=32&height=32&seq=top-customer-2&orientation=squarish"
+                                                    alt="Dilshod Umarov" class="w-8 h-8 rounded-full object-cover">
+                                                <span class="text-sm font-medium text-gray-900">Dilshod Umarov</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">47</td>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">12,450,000 so'm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=32&height=32&seq=top-customer-3&orientation=squarish"
+                                                    alt="Nigora Saidova" class="w-8 h-8 rounded-full object-cover">
+                                                <span class="text-sm font-medium text-gray-900">Nigora Saidova</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">34</td>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">8,760,000 so'm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=32&height=32&seq=top-customer-4&orientation=squarish"
+                                                    alt="Malika Nazarova" class="w-8 h-8 rounded-full object-cover">
+                                                <span class="text-sm font-medium text-gray-900">Malika Nazarova</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">23</td>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">6,340,000 so'm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=32&height=32&seq=top-customer-5&orientation=squarish"
+                                                    alt="Otabek Yusupov" class="w-8 h-8 rounded-full object-cover">
+                                                <span class="text-sm font-medium text-gray-900">Otabek Yusupov</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900">15</td>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">4,890,000 so'm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Categories Analysis -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Mahsulotlar kategoriyalari bo'yicha tahlil</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                                        Kategoriya</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                                        Mahsulotlar soni</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Sotilgan
+                                        miqdor</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Daromad
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">O'sish
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                <i class="ri-smartphone-line text-blue-600"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Elektronika</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">234</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">1,847</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">45,670,000 so'm</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                                            <i class="ri-arrow-up-line mr-1"></i>
+                                            +15.3%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                                <i class="ri-shirt-line text-green-600"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Kiyim-kechak</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">456</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">2,134</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">32,890,000 so'm</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                                            <i class="ri-arrow-up-line mr-1"></i>
+                                            +8.7%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                                                <i class="ri-home-line text-orange-600"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Uy-ro'zg'or buyumlari</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">189</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">967</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">23,450,000 so'm</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                                            <i class="ri-arrow-up-line mr-1"></i>
+                                            +12.1%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                                <i class="ri-book-line text-purple-600"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Kitoblar</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">345</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">1,234</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">18,670,000 so'm</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">
+                                            <i class="ri-arrow-down-line mr-1"></i>
+                                            -3.2%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center">
+                                                <i class="ri-heart-line text-pink-600"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Go'zallik va salomatlik</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">123</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">678</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">15,230,000 so'm</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                                            <i class="ri-arrow-up-line mr-1"></i>
+                                            +6.8%
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script id="dateRangeFilter">
+        document.addEventListener('DOMContentLoaded', function () {
+            const dateRangeFilter = document.getElementById('dateRangeFilter');
+            const dateRangeDropdown = document.getElementById('dateRangeDropdown');
+            dateRangeFilter.addEventListener('click', function (e) {
+                e.preventDefault();
+                dateRangeDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', function (e) {
+                if (!dateRangeFilter.contains(e.target) && !dateRangeDropdown.contains(e.target)) {
+                    dateRangeDropdown.classList.add('hidden');
+                }
+            });
+            const dateOptions = dateRangeDropdown.querySelectorAll('button');
+            dateOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    const dateText = this.textContent;
+                    dateRangeFilter.querySelector('span').textContent = dateText;
+                    dateRangeDropdown.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+    <script id="revenueChart">
+        document.addEventListener('DOMContentLoaded', function () {
+            const revenueChart = echarts.init(document.getElementById('revenueChart'));
+            const revenueOption = {
+                animation: false,
+                grid: {
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    containLabel: true
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#e5e7eb',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#f3f4f6'
+                        }
+                    }
+                },
+                series: [{
+                    data: [8.5, 9.2, 10.1, 11.8, 12.3, 13.7, 15.2, 14.8, 16.3, 17.1, 18.9, 19.5],
+                    type: 'line',
+                    smooth: true,
+                    lineStyle: {
+                        color: 'rgba(87, 181, 231, 1)',
+                        width: 3
+                    },
+                    itemStyle: {
+                        color: 'rgba(87, 181, 231, 1)'
+                    },
+                    showSymbol: false,
+                    areaStyle: {
+                        color: {
+                            type: 'linear',
+                            x: 0,
+                            y: 0,
+                            x2: 0,
+                            y2: 1,
+                            colorStops: [{
+                                offset: 0,
+                                color: 'rgba(87, 181, 231, 0.1)'
+                            }, {
+                                offset: 1,
+                                color: 'rgba(87, 181, 231, 0.01)'
+                            }]
+                        }
+                    }
+                }]
+            };
+            revenueChart.setOption(revenueOption);
+        });
+    </script>
+    <script id="ordersChart">
+        document.addEventListener('DOMContentLoaded', function () {
+            const ordersChart = echarts.init(document.getElementById('ordersChart'));
+            const ordersOption = {
+                animation: false,
+                grid: {
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    containLabel: true
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#e5e7eb',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#f3f4f6'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Yakunlangan',
+                    type: 'bar',
+                    data: [185, 203, 234, 267, 289, 312, 345, 378, 398, 423, 456, 489],
+                    itemStyle: {
+                        color: 'rgba(141, 211, 199, 1)',
+                        borderRadius: [4, 4, 0, 0]
+                    }
+                }, {
+                    name: 'Jarayonda',
+                    type: 'bar',
+                    data: [45, 52, 38, 67, 43, 56, 78, 65, 89, 76, 92, 85],
+                    itemStyle: {
+                        color: 'rgba(251, 191, 114, 1)',
+                        borderRadius: [4, 4, 0, 0]
+                    }
+                }]
+            };
+            ordersChart.setOption(ordersOption);
+        });
+    </script>
+    <script id="topProductsChart">
+        document.addEventListener('DOMContentLoaded', function () {
+            const topProductsChart = echarts.init(document.getElementById('topProductsChart'));
+            const topProductsOption = {
+                animation: false,
+                grid: {
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    containLabel: true
+                },
+                tooltip: {
+                    trigger: 'item',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#e5e7eb',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    center: ['50%', '50%'],
+                    data: [
+                        { value: 35, name: 'Elektronika', itemStyle: { color: 'rgba(87, 181, 231, 1)' } },
+                        { value: 28, name: 'Kiyim-kechak', itemStyle: { color: 'rgba(141, 211, 199, 1)' } },
+                        { value: 20, name: 'Uy-ro\'zg\'or', itemStyle: { color: 'rgba(251, 191, 114, 1)' } },
+                        { value: 17, name: 'Boshqalar', itemStyle: { color: 'rgba(252, 141, 98, 1)' } }
+                    ],
+                    itemStyle: {
+                        borderRadius: 8
+                    },
+                    label: {
+                        color: '#1f2937'
+                    }
+                }]
+            };
+            topProductsChart.setOption(topProductsOption);
+        });
+    </script>
+    <script id="customerGrowthChart">
+        document.addEventListener('DOMContentLoaded', function () {
+            const customerGrowthChart = echarts.init(document.getElementById('customerGrowthChart'));
+            const customerGrowthOption = {
+                animation: false,
+                grid: {
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    containLabel: true
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#e5e7eb',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#6b7280'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#f3f4f6'
+                        }
+                    }
+                },
+                series: [{
+                    data: [89, 112, 134, 156, 178, 203, 234, 267, 298, 334, 367, 398],
+                    type: 'line',
+                    smooth: true,
+                    lineStyle: {
+                        color: 'rgba(139, 92, 246, 1)',
+                        width: 3
+                    },
+                    itemStyle: {
+                        color: 'rgba(139, 92, 246, 1)'
+                    },
+                    showSymbol: false,
+                    areaStyle: {
+                        color: {
+                            type: 'linear',
+                            x: 0,
+                            y: 0,
+                            x2: 0,
+                            y2: 1,
+                            colorStops: [{
+                                offset: 0,
+                                color: 'rgba(139, 92, 246, 0.1)'
+                            }, {
+                                offset: 1,
+                                color: 'rgba(139, 92, 246, 0.01)'
+                            }]
+                        }
+                    }
+                }]
+            };
+            customerGrowthChart.setOption(customerGrowthOption);
+        });
+    </script>
+    <script id="exportFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const exportButtons = document.querySelectorAll('button[class*="bg-red-600"], button[class*="bg-green-600"], button[class*="bg-blue-600"]');
+            exportButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const format = this.querySelector('span').textContent;
+                    console.log(`Hisobot ${format} formatida eksport qilindi`);
+                });
+            });
+        });
+    </script>
+    <script id="refreshFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const refreshButton = document.querySelector('button[title="Ma\'lumotlarni yangilash"]');
+            refreshButton.addEventListener('click', function () {
+                this.classList.add('animate-spin');
+                setTimeout(() => {
+                    this.classList.remove('animate-spin');
+                    console.log('Ma\'lumotlar yangilandi');
+                }, 1000);
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

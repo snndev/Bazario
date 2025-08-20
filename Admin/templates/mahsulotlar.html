@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Uzum Market — O‘zbekistondagi Internet-do'kon va Marketpleys" </title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg border-r border-gray-200 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-200">
+                <a href="{% url 'home' %}" class="flex items-center">
+        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 0 350 103"
+          preserveAspectRatio="xMidYMid meet">
+          <g fill="#ffffff">
+            <path
+              d="M0 51.50 l0 -51.50 175 0 175 0 0 51.50 0 51.50 -175 0 -175 0 0 -51.50z m30.55 29.95 c1.85 -2 1.85 -3 -0.10 -4.90 -2.80 -2.80 -6.70 -1.45 -6.70 2.35 0 3.90 4.10 5.45 6.80 2.55z m33.45 0.50 c1.75 -1.45 1.75 -4.65 0 -6 -1.90 -1.40 -3.85 -1.20 -5.55 0.60 -1.80 1.90 -1.80 2.75 -0.10 4.85 1.60 1.90 3.75 2.10 5.65 0.55z m81.70 -3.45 c1.50 -0.60 3 -1.35 3.30 -1.75 0.35 -0.45 1.45 -0.75 2.55 -0.75 1.75 0 1.95 0.15 1.95 1.25 0 1.20 0.10 1.25 3.50 1.25 l3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 0.80 -0.35 1 -1.80 1 -1 0 -2.40 -0.40 -3.10 -0.90 -4.45 -3.10 -9.75 -2.60 -14.25 1.40 -6.40 5.60 -6.50 14.45 -0.30 20.50 1.90 1.85 6.10 3.90 8.05 3.95 0.50 0.05 2.10 -0.40 3.60 -0.95z m71.45 0 c1.50 -0.55 3.10 -1.45 3.60 -2 0.55 -0.60 1.55 -1 2.60 -1 1.50 0 1.65 0.15 1.65 1.50 l0 1.50 3.50 0 3.50 0 0 -13 0 -13 -3.50 0 c-3.15 0 -3.50 0.10 -3.50 1 0 1.50 -2.65 1.30 -6.20 -0.50 -3.65 -1.85 -6 -1.90 -9.55 -0.25 -4.90 2.35 -8.20 7.25 -8.25 12.20 0 5.80 2.75 10.30 8 12.90 3.80 1.90 4.55 2 8.15 0.65z m90.80 -0.30 c3.25 -1.10 7.55 -4.80 9 -7.85 1.35 -2.75 1.35 -6.85 0.10 -9.60 -2.25 -4.85 -8.15 -8.70 -13.95 -9.10 -9.65 -0.70 -18.65 8.10 -16.65 16.20 0.85 3.25 3.20 6.40 6.30 8.45 4.85 3.25 9.40 3.80 15.20 1.90z m-194.40 -0.25 c3.40 -1.10 4.85 -1.95 6.85 -4.15 5.25 -5.70 3.50 -13.40 -3.65 -16.35 -2.50 -1.05 -2.75 -1.30 -2.75 -2.65 0 -1.15 0.40 -1.80 1.45 -2.55 0.85 -0.50 1.90 -1.75 2.45 -2.75 2.95 -5.40 0.95 -10.90 -5 -13.55 -2.40 -1.05 -3.50 -1.20 -11.25 -1.35 l-8.65 -0.20 0 22.05 0 22.05 9.45 0 c5.45 0 10.10 -0.25 11.10 -0.55z m81.45 -1.70 l0 -2.25 -6.25 0 -6.25 0 0 -2.15 c0 -1.85 0.65 -3.10 5.75 -10.75 l5.75 -8.60 -12 0 -12 0 0 2.25 0 2.25 6 0 6 0 0 1.45 c0 1.05 -1.85 4.15 -6.25 10.75 l-6.30 9.30 12.80 0 12.75 0 0 -2.25z m54.50 -5.70 c0 -8.25 0.30 -10 2.10 -11.90 0.95 -1 1.55 -1.15 5.40 -1.15 l4.35 0 1.30 -2.45 1.25 -2.50 -1.50 -0.50 c-0.85 -0.30 -1.95 -0.55 -2.50 -0.55 -1.35 0 -4.45 1.70 -5.85 3.20 -0.85 0.90 -1.75 1.30 -2.90 1.30 -1.55 0 -1.65 -0.10 -1.65 -1.75 l0 -1.80 -3.60 0.15 -3.65 0.15 -0.15 12.90 -0.10 12.85 3.75 0 3.75 0 0 -7.95z m28.50 -5.05 l0 -13 -3.50 0 -3.50 0 0 13 0 13 3.50 0 3.50 0 0 -13z m-236.95 2.95 c3.65 -0.30 10.75 -0.70 15.65 -0.85 5.95 -0.25 9.05 -0.55 9.15 -0.90 0.35 -1.10 -3.30 -1.15 -19.35 -0.10 -8.95 0.60 -17.10 0.90 -18.10 0.70 l-1.90 -0.35 0 -2.70 0 -2.70 2.15 -0.30 c8.05 -1.10 34.70 -4.25 35.90 -4.25 2.70 0 3.15 -1.05 5.45 -12.80 1.15 -6 2.15 -12.05 2.20 -13.40 0.05 -2.30 -0.05 -2.50 -1.45 -2.90 -0.80 -0.25 -12.65 -0.40 -26.25 -0.35 l-24.75 0.10 -1.60 -4.60 c-0.90 -2.60 -1.75 -4.80 -1.90 -5 -0.20 -0.15 -2.25 -0.40 -4.55 -0.50 -3.55 -0.10 -4.40 0 -5.25 0.75 -0.90 0.85 -0.90 0.85 0 1.50 0.50 0.35 2.65 0.70 4.80 0.80 l3.90 0.15 0.90 3 c0.45 1.65 2.90 9.80 5.40 18.10 4.65 15.55 5.15 18.10 3.85 21.20 -0.80 2.10 -0.60 2.80 1.40 4.55 1.85 1.60 3.70 1.70 14.35 0.85z m236.60 -27.55 c1.75 -2.05 1.70 -2.65 -0.35 -4.70 -2.10 -2.10 -3.25 -2.15 -5.55 -0.15 -2.20 1.95 -2.20 3.10 0 5.30 2.10 2.10 3.75 2 5.90 -0.45z" />
+            <path
+              d="M139.75 72.40 c-3.70 -2.90 -3.70 -10.40 0 -13.90 1.20 -1.10 1.75 -1.25 5.40 -1.25 4.45 0 5.75 0.55 7.40 3.10 1.20 1.75 1.30 7.50 0.20 9.65 -1.45 2.80 -2.95 3.50 -7.50 3.50 -3.45 0 -4.35 -0.15 -5.50 -1.10z" />
+            <path
+              d="M211.05 72.20 c-1.85 -1.55 -2.75 -4.45 -2.45 -8.10 0.45 -5 3.45 -7.35 9 -6.90 5.50 0.40 7.40 2.45 7.40 7.95 0 3.75 -0.75 5.70 -2.80 7.30 -1.10 0.85 -2.05 1.05 -5.50 1.05 -3.70 0 -4.30 -0.15 -5.65 -1.30z" />
+            <path
+              d="M297 72.70 c-2.10 -1.30 -3 -3.40 -3 -7 0 -3.80 1.20 -6.60 3.30 -7.70 2.15 -1.20 8.30 -1 10.05 0.30 4.15 3 4.25 11.25 0.20 14.15 -1.85 1.35 -8.55 1.50 -10.55 0.25z" />
+            <path
+              d="M101.10 66.45 l0.15 -7.20 4.65 0.05 c7.50 0.15 9.10 1.35 9.10 6.95 0 1.85 -0.25 3.75 -0.55 4.35 -0.85 1.55 -3.70 2.45 -8.80 2.75 l-4.70 0.30 0.15 -7.20z" />
+            <path
+              d="M101.25 52.40 c-0.15 -0.40 -0.20 -3.40 -0.15 -6.65 0.15 -6.95 0 -6.75 5.55 -5.75 3 0.55 3.55 0.80 4.40 2.20 1.80 2.95 0.95 8.45 -1.60 9.80 -0.55 0.30 -2.55 0.70 -4.45 0.85 -2.75 0.25 -3.55 0.15 -3.75 -0.45z" />
+            <path
+              d="M27.50 54.45 c-0.55 -2.05 -1.35 -4.75 -1.75 -6.05 -0.40 -1.30 -0.75 -3 -0.75 -3.85 0 -0.80 -0.20 -1.55 -0.40 -1.65 -0.65 -0.25 -3.10 -8.60 -3.10 -10.60 l0 -1.80 24 0 24 0 0 1.60 c0 2.20 -1.65 10.60 -2.10 10.80 -0.20 0.10 -0.40 1.10 -0.40 2.20 0 1.55 -0.95 8.20 -1.25 8.75 -0.20 0.45 -25.35 3.50 -32.85 4 l-4.30 0.30 -1.10 -3.70z" />
+          </g>
+          <g fill="#00bf63">
+            <path
+              d="M25.50 84.60 c-1.80 -0.80 -2.90 -1.95 -3.50 -3.70 -0.55 -1.55 -0.55 -2.20 0 -3.85 1.40 -4.25 6.70 -5.25 10.05 -1.95 2.90 2.90 1.50 8.30 -2.45 9.40 -2.10 0.55 -3 0.60 -4.10 0.10z" />
+            <path
+              d="M59 84.65 c-0.40 -0.15 -1.35 -1 -2.10 -1.85 -2.70 -3.05 -1.45 -8.05 2.35 -9.30 3.40 -1.10 6.70 0.40 7.75 3.50 0.80 2.45 0.05 5.25 -1.75 6.65 -1.25 0.90 -5 1.55 -6.25 1z" />
+            <path
+              d="M137.15 79.95 c-10.30 -3.95 -12.75 -19.05 -4.35 -26.45 4.75 -4.15 12.45 -4.75 17.30 -1.40 1.65 1.15 1.90 1.15 1.90 -0.10 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.55 -5.10 -0.15 c-5 -0.15 -5.15 -0.20 -5 -1.25 0.20 -1.30 -0.50 -1.50 -1.40 -0.40 -0.95 1.15 -5.85 2.75 -8.40 2.70 -1.30 0 -3.50 -0.45 -4.95 -1z m12.05 -9 c3.80 -3 3.70 -8.60 -0.20 -11.30 -0.65 -0.45 -2.20 -0.80 -3.80 -0.85 -2.25 0 -2.90 0.20 -4.10 1.35 -3.20 3.05 -3.20 7.90 -0.05 10.55 2 1.70 6.15 1.85 8.15 0.25z" />
+            <path
+              d="M207.50 79.35 c-3.55 -1.75 -6.45 -5 -7.45 -8.35 -0.90 -3.05 -0.70 -9.90 0.40 -12.30 3.50 -7.65 12.50 -10.95 19.85 -7.20 1.60 0.80 3 1.50 3.10 1.50 0.05 0 0.10 -0.45 0.10 -1 0 -0.95 0.35 -1 5 -1 l5 0 0 14.50 0 14.50 -5 0 -5 0 0 -1.60 0 -1.55 -1.20 1.10 c-1.70 1.60 -5.95 3.05 -8.95 3.05 -1.95 0 -3.45 -0.40 -5.85 -1.65z m13.20 -8.40 c3.75 -2.95 3.70 -8.60 -0.15 -11.30 -1.70 -1.15 -5.70 -1.10 -7.40 0.15 -3.55 2.60 -4 7.45 -0.90 10.55 1.45 1.45 1.95 1.65 4.40 1.65 2 0 3.05 -0.25 4.05 -1.05z" />
+            <path
+              d="M296.35 80.25 c-5.45 -1.55 -10.15 -6.10 -11.40 -10.95 -1.85 -7.30 1.70 -14.30 9 -17.75 2.50 -1.15 3.40 -1.30 8.30 -1.30 5 0 5.75 0.15 8.30 1.35 3.35 1.65 6.70 4.90 8 7.65 1.35 2.95 1.30 9.70 -0.10 12.60 -1.45 3 -5.75 6.75 -9 7.85 -3.50 1.20 -10 1.45 -13.10 0.55z m9.85 -9.45 c1.90 -1.40 3 -4.30 2.60 -6.60 -1.15 -6.10 -9.55 -7.55 -12.35 -2.10 -1.75 3.40 -0.85 7.30 2.05 9.10 1.95 1.20 5.85 1.05 7.70 -0.40z" />
+            <path
+              d="M91.50 56.45 l0 -23.50 10.15 0.15 c9.35 0.15 10.30 0.25 12.75 1.35 4.85 2.20 7 6.05 6.40 11.75 -0.35 3.40 -1.75 6.20 -3.80 7.55 l-1.45 1 2.85 1.30 c4.70 2.10 6.60 5.20 6.60 10.70 0 3.75 -0.85 6.10 -3.10 8.55 -3.80 4.15 -6.15 4.70 -19.45 4.70 l-10.95 0 0 -23.55z m19.30 14.30 c1.95 -0.80 2.70 -2.05 2.70 -4.50 0 -3.65 -2.10 -5.15 -7.50 -5.40 l-3.25 -0.10 -0.15 5.70 -0.15 5.70 3.35 -0.35 c1.85 -0.20 4.05 -0.65 5 -1.05z m-2.70 -20.30 c1.05 -0.55 2.40 -3 2.40 -4.30 0 -0.50 -0.45 -1.60 -0.95 -2.45 -0.75 -1.25 -1.45 -1.65 -3.60 -2.10 -1.50 -0.25 -2.85 -0.40 -3.05 -0.25 -0.50 0.25 -0.50 9.35 -0.05 9.85 0.45 0.40 4 -0.10 5.25 -0.75z" />
+            <path
+              d="M166.50 79.65 c0 -0.25 3.15 -5.05 6.95 -10.75 l6.95 -10.40 -5.95 0 -5.95 0 0 -3.75 0 -3.75 14.50 0 14.50 0 -6.55 9.85 c-3.65 5.40 -6.70 10.25 -6.85 10.80 -0.20 0.85 0.15 0.90 5.45 0.85 3.15 -0.05 6 -0.05 6.35 -0.05 0.40 0.05 0.60 1.15 0.60 3.80 l0 3.75 -15 0 c-8.25 0 -15 -0.15 -15 -0.35z" />
+            <path
+              d="M240.60 65.65 l0.15 -14.40 5.15 -0.15 5.10 -0.15 0 1.90 0 1.85 1.65 -1.55 c2.35 -2.25 4.45 -3.15 7.35 -3.15 2.75 0 6 1.10 6 2.05 0 0.35 -0.80 2.25 -1.75 4.25 -1.65 3.45 -2.75 4.40 -3.50 3.20 -0.15 -0.25 -1.70 -0.50 -3.45 -0.50 -2.60 0 -3.30 0.20 -4.20 1.15 -1.80 1.90 -2.10 3.65 -2.10 11.90 l0 7.95 -5.25 0 -5.25 0 0.10 -14.35z" />
+            <path
+              d="M269.20 79.20 c0.15 -0.45 0.30 -6.95 0.30 -14.50 l0 -13.70 5 0 5 0 0 14.50 0 14.50 -5.30 0 c-4.65 0 -5.25 -0.10 -5 -0.80z" />
+            <path
+              d="M25.10 69.05 c-2.10 -1.80 -2.55 -4.15 -1.35 -7.50 l0.90 -2.45 -4.60 -15.45 c-2.55 -8.45 -5.05 -16.75 -5.50 -18.40 l-0.90 -3 -3.70 -0.15 c-4.70 -0.15 -5.95 -0.75 -5.95 -2.85 0 -2.90 1.15 -3.35 7.65 -3.15 3.20 0.05 5.90 0.30 6.10 0.45 0.15 0.20 1 2.40 1.90 4.95 l1.60 4.60 24.50 -0.05 c13.50 -0.05 25.25 0.05 26.15 0.25 3.20 0.65 3.20 0.35 -0.50 19.65 -2.20 11.50 -2.65 12.55 -5.35 12.55 -1.20 0 -27.85 3.15 -35.90 4.25 -1.85 0.25 -2.15 0.50 -2.15 1.50 0 0.95 0.35 1.25 1.65 1.50 0.85 0.15 8.25 -0.15 16.35 -0.75 17.30 -1.20 20.15 -1.20 21.65 0.05 1.05 0.85 1.05 0.95 0.35 2.30 l-0.80 1.40 -8.95 0.35 c-4.95 0.15 -12.05 0.55 -15.70 0.85 -3.70 0.30 -8.80 0.55 -11.25 0.55 -4.25 -0.05 -4.65 -0.15 -6.20 -1.45z m9.80 -12.85 l2.60 -0.35 0 -5.55 0 -5.55 -5.50 0 c-4.70 0 -5.45 0.10 -5.20 0.75 0.15 0.40 0.55 1.55 0.80 2.50 0.25 0.95 0.90 3.25 1.45 5.15 1.10 3.70 0.90 3.60 5.85 3.05z m10.15 -1.20 c2.30 -0.30 4.95 -0.65 5.85 -0.80 l1.60 -0.25 0 -4.60 0 -4.60 -6.10 0 -6.10 0.05 -0.10 5.35 c-0.05 2.95 0.05 5.35 0.25 5.35 0.20 0 2.30 -0.25 4.60 -0.50z m15.70 -2 c1.90 -0.30 3.50 -0.60 3.50 -0.65 0.15 -0.20 1.25 -6.75 1.25 -7.15 0 -0.45 -10 -0.65 -10 -0.20 -0.40 8.25 -0.35 9 0.70 8.75 0.60 -0.15 2.60 -0.50 4.55 -0.75z m-23.25 -15.95 l0 -4.80 -7.30 -0.05 c-6.35 0 -7.25 0.10 -7.05 0.75 1.85 6.45 2.65 8.55 3.30 8.70 0.45 0.10 3.10 0.20 5.95 0.20 l5.10 0 0 -4.80z m15 0 l0 -4.80 -6.15 -0.05 -6.15 -0.05 -0.05 4.90 0 4.90 6.20 -0.05 6.15 -0.05 0 -4.80z m11.80 4.65 l2 -0.30 0.60 -3.55 c0.35 -2 0.75 -4.05 0.90 -4.65 0.25 -1 0.10 -1.05 -6.15 -1.05 l-6.40 0 0 4.90 -0.05 4.85 3.55 0.05 c1.90 0 4.40 -0.15 5.55 -0.25z" />
+            <path
+              d="M270.25 42.85 c-1.55 -1.55 -1.75 -2.05 -1.75 -4.20 0 -2.05 0.25 -2.70 1.40 -3.80 2.90 -2.75 6.90 -2.65 9.30 0.20 1.85 2.15 1.80 5.15 -0.10 7.40 -1.25 1.50 -1.75 1.75 -4.25 1.95 -2.70 0.20 -2.90 0.15 -4.60 -1.55z" />
+          </g>
+        </svg>
+      </a>
+            </div>
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="{% url 'dashboard' %}" data-readdy="true"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-dashboard-line"></i>
+                    </div>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="{# url 'mahsulotlar' #}" data-readdy="true"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-primary text-white">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-box-3-line"></i>
+                    </div>
+                    <span class="font-medium">Mahsulotlar</span>
+                </a>
+                <a href="{% url 'buyurtmalar' %}" data-readdy="true"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-shopping-cart-line"></i>
+                    </div>
+                    <span class="font-medium">Buyurtmalar</span>
+                </a>
+                <a href="{% url 'mijozlar' %}"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <span class="font-medium">Mijozlar</span>
+                </a>
+
+                <a href="{% url 'hisobotlar' %}"
+                    class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-bar-chart-line"></i>
+                    </div>
+                    <span class="font-medium">Hisobotlar</span>
+                </a>
+
+            </nav>
+        </div>
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Navbar -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <h2 class="text-2xl font-bold text-gray-900">Mahsulotlar boshqaruvi</h2>
+                        <div class="relative">
+                            <input type="text" placeholder="Mahsulotlarni qidirish..."
+                                class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-80 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <div
+                                class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+                                <i class="ri-search-line text-gray-400 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-notification-line"></i>
+                            </div>
+                            <span
+                                class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-settings-line"></i>
+                            </div>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://readdy.ai/api/search-image?query=professional%20business%20person%20avatar%20portrait%20with%20clean%20background%20modern%20corporate%20headshot&width=40&height=40&seq=admin-avatar&orientation=squarish"
+                                alt="Admin" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ request.user.username }}</p>
+                                <p class="text-sm text-gray-500">Administrator</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'logout' %}">
+                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                <div class="w-5 h-5 flex items-center justify-center">
+                                    <i class="ri-logout-box-line"></i>
+                                </div>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            <!-- Main Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <!-- Statistics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Umumiy mahsulotlar</p>
+                                <p class="text-2xl font-bold text-gray-900">{{ total_items }}</p>
+                                <p class="text-sm text-blue-600 mt-1">+23 yangi qo'shildi</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-box-3-line text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Faol mahsulotlar</p>
+                                <p class="text-2xl font-bold text-gray-900">{{ faol_mahsulotlar.count }}</p>
+
+                                <p class="text-sm text-green-600 mt-1">87.9% faol</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-check-line text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Nofaol mahsulotlar</p>
+                                <p class="text-2xl font-bold text-gray-900">{{ nofaol_mahsulotlar.count }}</p>
+                                <p class="text-sm text-red-600 mt-1">12.1% nofaol</p>
+                            </div>
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-close-line text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Controls Section -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <!-- Yangi mahsulot qo'shish tugmasi -->
+                            <button id="yangiMahsulotBtn"
+                                class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 flex items-center space-x-2 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-add-line"></i>
+                                </div>
+                                <span>Yangi mahsulot qo'shish</span>
+                            </button>
+
+                            <!-- Modal -->
+                            <div id="yangiMahsulotModal"
+                                class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                                <div
+                                    class="bg-white p-6 rounded-lg max-w-3xl w-full relative overflow-y-auto max-h-[90vh]">
+                                    <span id="closeModal"
+                                        class="absolute top-2 right-4 cursor-pointer text-xl font-bold">&times;</span>
+                                    <h2 class="text-2xl font-semibold mb-4">Yangi mahsulot qo'shish ➕</h2>
+
+                                    <form method="post" enctype="multipart/form-data" id="mahsulotForm"
+                                        class="space-y-4">
+                                        {% csrf_token %}
+                                        {{ form.as_p }}
+                                        <div class="w-full flex items-center justify-between">
+                                            <button type="submit"
+                                                class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-600">Saqlash
+                                                ✅</button>
+                                            <button id="bekorqilish" type="button"
+                                                class="bg-red-600 text-white px-4 py-2 rounded">Bekor
+                                                qilish ❌</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <input type="text" placeholder="Mahsulot nomini qidirish..."
+                                    class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-72 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <div
+                                    class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-search-line text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="relative">
+                                <button
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center space-x-2 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="categoryFilter">
+                                    <span>Kategoriya</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <button
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center space-x-2 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="statusFilter">
+                                    <span>Status</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <button
+                                    class="border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center space-x-2 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="priceFilter">
+                                    <span>Narx</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Products Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 mb-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Mahsulot</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Kategoriya</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Narx</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Zaxira</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Status</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                {% for items in items %}
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-4">
+                                            <img src="{{ items.img.url }}" alt="iPhone 15 Pro Max"
+                                                class="w-16 h-16 rounded-lg object-cover">
+                                            <div>
+                                                <p class="font-medium text-gray-900">{{ items.nomi }}</p>
+                                                <p class="text-sm text-gray-500">{{ items.tavsifi }}</p>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">{{ items.category}}</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ items.asl_narhi }} so'm
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">47 dona</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Faol</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button type="button"
+                                                class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg tahrirlashBtn"
+                                                data-id="{{ items.id }}">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-edit-line"></i>
+                                                </div>
+                                            </button>
+                                            <!-- Modal -->
+                                            <div id="modalt"
+                                                class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                                                <div
+                                                    class="bg-white p-6 rounded-lg max-w-3xl w-full relative overflow-y-auto max-h-[90vh]">
+                                                    <span id="closeModalt"
+                                                        class="absolute top-2 right-4 cursor-pointer text-xl font-bold">&times;</span>
+                                                    <h2 class="text-2xl font-semibold mb-4">Mahsulotni tahrirlash ✏️
+                                                    </h2>
+
+                                                    <form method="post" enctype="multipart/form-data" id="modalForm">
+                                                        {% csrf_token %}
+                                                        <input type="hidden" name="mahsulot_id" id="mahsulot_id">
+                                                        {{ form.as_p }}
+                                                        <div class="w-full flex items-center justify-between">
+                                                            <button type="submit"
+                                                                class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-600">Saqlash
+                                                                ✅</button>
+                                                            <button type="button" id="bekorqilisht"
+                                                                class="bg-red-600 text-white px-4 py-2 rounded">Bekor
+                                                                qilish ❌</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                            {% csrf_token %}
+                                            <button type="button"
+                                                class="p-2 text-red-600 hover:bg-red-50 rounded-lg ochirishBtn"
+                                                data-id="{{ items.id }}" data-nomi="{{ items.nomi }}">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+
+                                            <!-- Modal -->
+                                            <div id="ochirishModal"
+                                                class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+                                                <div class="bg-white p-6 rounded shadow-lg w-80">
+                                                    <h2 class="text-lg font-bold mb-4" id="modalText"></h2>
+
+                                                    <!-- Form -->
+                                                    <form id="deleteForm" method="post">
+                                                        {% csrf_token %}
+                                                        <div class="flex justify-end gap-2">
+                                                            <button type="button" id="cancelBtn"
+                                                                class="px-4 py-2 bg-gray-300 rounded">Yo'q</button>
+                                                            <button id="confirmBtn" type="submit"
+                                                                class="px-4 py-2 bg-red-500 text-white rounded">Ha</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <p class="text-sm text-gray-700">
+                                <span class="font-medium">1</span> dan <span class="font-medium">8</span> gacha
+                                ko'rsatilmoqda, jami <span class="font-medium">1,847</span> ta
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-700">Sahifada:</span>
+                                <button
+                                    class="border border-gray-300 rounded px-3 py-1 text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                                    id="itemsPerPage">
+                                    <span>10</span>
+                                    <div class="inline-block w-4 h-4 ml-1">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50 !rounded-button whitespace-nowrap"
+                                disabled>
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-arrow-left-s-line"></i>
+                                </div>
+                            </button>
+                            <button
+                                class="px-3 py-2 bg-primary text-white rounded-lg text-sm !rounded-button whitespace-nowrap">1</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">2</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">3</button>
+                            <span class="px-2 text-gray-500">...</span>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">185</button>
+                            <button
+                                class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 !rounded-button whitespace-nowrap">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-arrow-right-s-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 🔹 alert va confirm ni bloklash yoki custom qilish
+            window.alert = function (message) {
+                console.log("Alert bloklandi:", message);
+                // Shu yerga custom modal kiritish mumkin
+            };
+            window.confirm = function (message) {
+                console.log("Confirm bloklandi:", message);
+                return true; // yoki return false
+            };
+
+            // 🔹 CSRF token olish
+            const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+
+            // ==============================
+            // 🗑 O'chirish modal
+            // ==============================
+            const ochirishModal = document.getElementById('ochirishModal');
+            const modalText = document.getElementById('modalText');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const confirmBtn = document.getElementById('confirmBtn');
+            let tanlanganMahsulotId = null;
+
+            document.querySelectorAll('.ochirishBtn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    tanlanganMahsulotId = btn.dataset.id;
+                    modalText.textContent = `Siz rostan ham "${btn.dataset.nomi}" ni o'chirmoqchimisiz❓`;
+                    ochirishModal?.classList.remove('hidden');
+                });
+            });
+
+            cancelBtn?.addEventListener("click", () => {
+                ochirishModal?.classList.add("hidden");
+                tanlanganMahsulotId = null;
+            });
+
+            confirmBtn?.addEventListener("click", () => {
+                if (!tanlanganMahsulotId) return;
+
+                fetch(`/uz/mahsulotlar/ochirish/${tanlanganMahsulotId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': csrftoken,
+                    },
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            ochirishModal?.classList.add('hidden');
+                            window.location.reload();
+                        } else {
+                            console.error("O'chirishda xato:", data);
+                        }
+                    })
+                    .catch(err => console.error('Server bilan bog‘lanishda xato:', err));
+            });
+
+            // ==============================
+            // ✏️ Tahrirlash modal
+            // ==============================
+            const modalt = document.getElementById("modalt");
+            const closeModalt = document.getElementById("closeModalt");
+            const bekorqilisht = document.getElementById("bekorqilisht");
+            const form = document.getElementById("mahsulotForm");
+            const editButtons = document.querySelectorAll(".tahrirlashBtn");
+
+            closeModalt?.addEventListener("click", () => modalt?.classList.add("hidden"));
+            bekorqilisht?.addEventListener("click", () => modalt?.classList.add("hidden"));
+            modalt?.addEventListener("click", (e) => {
+                if (e.target === modalt) modalt.classList.add("hidden");
+            });
+
+            if (form && modalt && editButtons.length > 0) {
+                editButtons.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.dataset.id;
+                        fetch(`/uz/mahsulot_json/${id}/`)
+                            .then(res => {
+                                if (!res.ok) throw new Error(`Server returned ${res.status}`);
+                                return res.json();
+                            })
+                            .then(data => {
+                                if (data.error) {
+                                    alert(data.error);
+                                    return;
+                                }
+
+                                const setVal = (selector, value) => {
+                                    const el = form.querySelector(selector);
+                                    if (el) el.value = value ?? '';
+                                };
+                                const setChecked = (selector, value) => {
+                                    const el = form.querySelector(selector);
+                                    if (el) el.checked = !!value;
+                                };
+
+                                // Oddiy maydonlar
+                                setVal('[name="mahsulot_id"]', data.id);
+                                setVal('[name="nomi"]', data.nomi);
+                                setVal('[name="asl_narhi"]', data.asl_narhi);
+                                setVal('[name="nasiya_narhi"]', data.nasiya_narhi);
+                                setVal('[name="skid_narhi"]', data.skid_narhi);
+                                setVal('[name="boshqa_uslnarx"]', data.boshqa_uslnarx);
+                                setVal('[name="original"]', data.original);
+                                setVal('[name="tavsifi"]', data.tavsifi);
+                                setVal('[name="sharhlar"]', data.sharhlar);
+
+                                // Category select
+                                const categorySelect = form.querySelector('[name="category"]');
+                                if (categorySelect) {
+                                    categorySelect.value = data.category ?? '';
+                                    // Agar category nomini ham ko‘rsatmoqchi bo‘lsang, console.log qilamiz
+                                    console.log("Kategoriya nomi:", data.category_nomi);
+                                }
+
+                                // Checkboxlar
+                                setChecked('[name="is_sotilgan"]', data.is_sotilgan);
+                                setChecked('[name="is_active"]', data.is_active);
+
+                                // Modalni ochish
+                                modalt.classList.remove("hidden");
+                            })
+                            .catch(err => {
+                                console.error("Ma'lumot olishda xato:", err);
+                                alert("Ma'lumotni yuklab bo'lmadi.");
+                            });
+                    });
+                });
+            }
+
+
+            // ==============================
+            // ➕ Yangi mahsulot modal
+            // ==============================
+            const btn = document.getElementById('yangiMahsulotBtn');
+            const modal = document.getElementById('yangiMahsulotModal');
+            const closeModal = document.getElementById('bekorqilish');
+
+            btn?.addEventListener("click", () => modal?.classList.remove("hidden"));
+            closeModal?.addEventListener("click", () => modal?.classList.add("hidden"));
+            modal?.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+        });
+
+    </script>
+
+
+
+    <script id="searchFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInputs = document.querySelectorAll('input[type="text"]');
+            searchInputs.forEach(input => {
+                input.addEventListener('input', function (e) {
+                    console.log('Qidiruv: ', e.target.value);
+                });
+            });
+        });
+    </script>
+    <script id="filterFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('#categoryFilter, #statusFilter, #priceFilter, #itemsPerPage');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    console.log('Filter bosildi: ', this.id);
+                });
+            });
+        });
+    </script>
+    <script id="actionButtons">
+        document.addEventListener('DOMContentLoaded', function () {
+            const editButtons = document.querySelectorAll('button[class*="text-blue-600"]');
+            const deleteButtons = document.querySelectorAll('button[class*="text-red-600"]');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    console.log('Tahrirlash tugmasi bosildi');
+                });
+            });
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    if (confirm('Mahsulotni o\'chirmoqchimisiz?')) {
+                        console.log('Mahsulot o\'chirildi');
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="paginationFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const paginationButtons = document.querySelectorAll('button[class*="px-3 py-2"]');
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    if (!this.disabled) {
+                        console.log('Sahifa o\'zgartirildi');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
