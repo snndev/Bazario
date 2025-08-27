@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from backend.models import Narsalar
+from backend.models import *
 from django.contrib.auth.models import User
 from django.db.models import Count
 from django.http import Http404, JsonResponse
@@ -9,6 +9,9 @@ from .forms import MahsulotForm
 from django.shortcuts import redirect
 from django.shortcuts import get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib import messages
+import os
+from django.conf import settings
 
 def dashboard(request):
     users = User.objects.all()
@@ -17,7 +20,8 @@ def dashboard(request):
     items = Narsalar.objects.all()
     total_items = items.count()
     sotilganlar = Narsalar.objects.filter(is_sotilgan=True)
-    sotilganlar_soni= sotilganlar.count()
+    sotilganlar_soni = sotilganlar.count()
+
     data = (
         Narsalar.objects
         .values('category')
@@ -25,18 +29,31 @@ def dashboard(request):
         .order_by('category')
     )
 
-    # Grafik uchun alohida ro‘yxatlar
+    # Grafik uchun
     labels = []
     values = []
     for item in data:
-        labels.append(dict(Narsalar.CATEGORY_CHOICES)[item['category']])  # nomini olish
-        values.append(item['total'])  # sonini olish
+        labels.append(dict(Narsalar.CATEGORY_CHOICES)[item['category']])
+        values.append(item['total'])
 
+    # POST ishlov berish
     if request.method == 'POST':
-        form = MahsulotForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('mahsulotlar')  # refresh qilinganda yangilanadi
+        if 'mahsulot_form' in request.POST:   # mahsulot form uchun
+            form = MahsulotForm(request.POST, request.FILES)
+            if form.is_valid():
+                form.save()
+                messages.success(request, "Mahsulot muvaffaqiyatli qo‘shildi!")
+                return redirect('mahsulotlar')
+
+        elif 'carousel_form' in request.POST:  # carusel form uchun
+            image = request.FILES.get("image")
+            if image:
+                Caruselimg.objects.create(image=image)
+                messages.success(request, "Caruselga rasm muvaffaqiyatli qo‘shildi!")
+            else:
+                messages.error(request, "Iltimos rasm tanlang!")
+            return redirect('dashboard')
+
     else:
         form = MahsulotForm()
 
@@ -46,17 +63,38 @@ def dashboard(request):
         'total_users': total_users,
         'latest_user': latest_user,
         'users': users,
-        'items': items, 
+        'items': items,
         'total_items': total_items,
         'sotilganlar': sotilganlar,
         'form': form,
-        'sotilganlar_soni': sotilganlar_soni
+        'sotilganlar_soni': sotilganlar_soni,
+        'caruselimg': Caruselimg.objects.all(), 
     }
 
     if not request.user.is_authenticated or not request.user.is_staff:
         return redirect("home")
 
-    return render(request, 'dashboard.html', context,)
+    return render(request, 'dashboard.html', context)
+
+def delete_carousel_image(request, image_id):
+    # Faqat staff foydalanuvchi
+    if not request.user.is_authenticated or not request.user.is_staff:
+        messages.error(request, "Sizda ruxsat yo‘q!")
+        return redirect('dashboard')
+
+    # Rasmni olish
+    image = get_object_or_404(Caruselimg, id=image_id)
+
+    # Media papkadan faylni o‘chirish
+    if image.image:
+        image_path = os.path.join(settings.MEDIA_ROOT, image.image.name)
+        if os.path.exists(image_path):
+            os.remove(image_path)
+
+    # DB dan rasmni o‘chirish
+    image.delete()
+    messages.success(request, "Rasm muvaffaqiyatli o‘chirildi!")
+    return redirect('dashboard')
 
 def sotuvlar_api(request):
     try:

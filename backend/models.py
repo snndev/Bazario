@@ -1,8 +1,9 @@
 from django.db import models
+from django.conf import settings
 
 
 class Caruselimg(models.Model):
-    img = models.ImageField(upload_to='media/', blank=True, null=True)
+    image = models.ImageField(upload_to='carousel/', blank=True, null=True)
 
 class Narsalar(models.Model):
     CATEGORY_CHOICES = [
@@ -43,6 +44,31 @@ class Narsalar(models.Model):
 
     def __str__(self):
         return self.tavsifi
+    
+class Cart(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Savat ({self.user.username})"
+    
+    @property
+    def total_price(self):
+        return sum(item.total_price for item in self.items.all())
+    
+
+class CartItem(models.Model):
+    cart = models.ForeignKey(Cart, related_name="items", on_delete=models.CASCADE)
+    product = models.ForeignKey(Narsalar, on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return f"{self.product.nomi} × {self.quantity}"
+
+    @property
+    def total_price(self):
+        return self.product.asl_narhi * self.quantity
+
 
 
 

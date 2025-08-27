@@ -12,10 +12,12 @@ urlpatterns = [
 
 # i18n_patterns — tilga bog‘liq marshrutlar shu yerda
 urlpatterns += i18n_patterns(
-    path('admin/', admin_site.urls),
+    # path('hidden-default-admin/', admin_site.urls),
     path('', include('backend.urls')),
     path('auth/', include('Authentication.urls')),
     path('', include('Admin.urls'))
-) + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 

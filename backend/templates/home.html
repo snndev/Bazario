@@ -61,7 +61,7 @@
     space-between="30" centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false">
 
     {% for item in caruselimg %}
-    <swiper-slide><img src="{{ item.img.url }}" alt=""></swiper-slide>
+    <swiper-slide><img src="{{ item.image.url }}" alt=""></swiper-slide>
     {% endfor %}
 
 </swiper-container>
@@ -113,7 +113,7 @@
                 <div class="relative overflow-hidden">
                     <a href="{% url 'detail' narsalar.id %}">
                         <img alt="img"
-                            class="w-full h-68 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            class="w-full max-h-[385px] object-cover object-top group-hover:scale-105 transition-transform duration-300"
                             src="{{ narsalar.img.url }}">
                     </a>
                     <div class="absolute top-3 left-3">
@@ -140,10 +140,11 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-sm text-gray-500 ml-2">{{ narsalar.sharhlar }} sharhlar</span>
-                        <button
-                            class="cart-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full transition-colors duration-500 whitespace-nowrap flex items-center justify-center gap-2">
+                        <a href="{% url 'cart_add' narsalar.id %}"
+                            class="cart-btn bg-indigo-600  hover:bg-indigo-700 text-white px-4 py-2 rounded-full
+                            transition-colors duration-500 whitespace-nowrap flex items-center justify-center gap-2">
                             <i class="icon bi bi-cart2 text-lg transition-transform duration-500"></i>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

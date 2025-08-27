@@ -1,10 +1,11 @@
 from django.shortcuts import render
-from .models import Narsalar
 from django.shortcuts import get_object_or_404
 from django.http import HttpResponse
 from django.utils.translation import gettext as _
-from .models import Narsalar, Caruselimg
+from .models import *
 from django.http import JsonResponse
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 
 def home(request):
@@ -34,17 +35,16 @@ def haftaliktavarlar(request):
     narsalar = Narsalar.objects.all()
     return render(request, 'haftaliktavarlar.html', {'narsalar': narsalar})
 
-def savat(request):
-    return render(request, 'savat.html')
-
 def savol(request):
     return render(request, 'savoljavob.html')
 
 def sotuvchi_bolish(request):
     return render(request, 'sotuvchi_bolish.html')
 
+@login_required
 def rasmiylashtirish(request):
-    return render(request, 'rasmiylashtirish.html')
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    return render(request, "rasmiylashtirish.html", {"cart": cart})
 
 def saralangan(request):
     narsalar = Narsalar.objects.all()
@@ -110,4 +110,69 @@ def change_language(request):
         response = redirect(f'/{lang}/')
         response.set_cookie(settings.LANGUAGE_COOKIE_NAME, lang)
         return response
+    
+
+def page_not_found(request, exception):
+    return render(request, '404.html', status=404)
+
+
+@login_required
+def savat(request):
+    cart, created = Cart.objects.get_or_create(user=request.user)
+
+    # Umumiy narx va umumiy sonni hisoblash
+    total_quantity = sum(item.quantity for item in cart.items.all())
+    total_price = cart.total_price  
+
+    context = {
+        "cart": cart,
+        "items": cart.items.all(),
+        "total_quantity": total_quantity,
+        "total_price": total_price,
+    }
+    return render(request, "savat.html", context)
+
+
+@login_required
+def cart_add(request, product_id):
+    product = get_object_or_404(Narsalar, id=product_id)
+    cart, created = Cart.objects.get_or_create(user=request.user)
+
+    item, created = CartItem.objects.get_or_create(cart=cart, product=product)
+    if not created:
+        item.quantity += 1
+    item.save()
+
+    return redirect("savat")   # doim savat sahifasiga qaytadi
+
+
+@login_required
+def cart_remove(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    item.delete()
+    return redirect("savat")
+
+@require_POST
+def update_cart_item(request, pk):
+    try:
+        item = CartItem.objects.get(pk=pk, cart__user=request.user)
+        delta = int(request.POST.get("delta", 0))
+
+        # yangi miqdor
+        item.quantity = max(1, item.quantity + delta)
+        item.save()
+
+        # umumiy hisob
+        cart = item.cart
+        total_price = sum(ci.total_price for ci in cart.items.all())
+
+        return JsonResponse({
+            "success": True,
+            "item_id": item.id,
+            "item_qty": item.quantity,
+            "item_total": item.total_price,
+            "cart_total": total_price,
+        })
+    except CartItem.DoesNotExist:
+        return JsonResponse({"success": False}, status=404)
 

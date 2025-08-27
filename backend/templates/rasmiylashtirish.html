@@ -90,11 +90,11 @@
           <div>
             <p class="text-sm font-medium flex items-center gap-2">
               <i class="fas fa-user text-gray-400"></i>
-              Humoyun Mamasodiqov
+              {{ user.get_username }}
             </p>
             <p class="text-xs text-gray-500 mt-1 flex items-center gap-2">
               <i class="fas fa-phone text-gray-400"></i>
-              +998 93 332 03 35
+              +998 90 123 45 67
             </p>
           </div>
           <i class="fas fa-chevron-right text-gray-400"></i>
@@ -114,11 +114,13 @@
 
 
       <div class="bg-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+        {% for item in cart.items.all %}
         <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary">
-          <img class="w-[64px] h-[64px] rounded-lg"  src="/static/img/kl.jpg" alt="">
+          <img class="w-[64px] h-[64px] rounded-lg"  src="{{ item.product.img.url }}" alt="">
         </div>
         <div>
         </div>
+        {% endfor %}
       </div>
 
 
@@ -191,31 +193,27 @@
     <!-- Right Section -->
     <div class="space-y-6">
       <!-- Order Summary -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm sticky top-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm top-6">
         <h2 class="text-lg font-semibold mb-5 flex items-center gap-2">
           <i class="fas fa-shopping-bag text-primary"></i>
           Buyurtma xulosasi
         </h2>
-        
         <div class="space-y-3 mb-4">
           <div class="flex justify-between text-sm">
-            <span class="text-gray-600">Mahsulotlar (1)</span>
-            <span>850 000 so'm</span>
+            <span class="text-gray-600">Mahsulotlar ({{ cart.items.count }})</span>
+            <span>{{ cart.total_price }}</span>
           </div>
           <div class="flex justify-between text-sm">
             <span class="text-gray-600">Yetkazib berish</span>
             <span id="deliveryPrice" class="text-gray-600">bepul</span>
           </div>
-          <div class="flex justify-between text-sm">
-            <span class="text-gray-600">Chegirmalar</span>
-            <span class="text-success">-482 200 so'm</span>
-          </div>
+          
         </div>
         
         <div class="border-t pt-4 mb-5">
           <div class="flex justify-between font-bold text-lg">
             <span>Jami</span>
-            <span id="totalPrice">367 800 so'm</span>
+            <span id="totalPrice">{{ cart.total_price }} so'm</span>
           </div>
         </div>
         
@@ -386,8 +384,6 @@
     const courierSection = document.getElementById('courierSection');
     const deliveryPrice = document.getElementById('deliveryPrice');
     const totalPrice = document.getElementById('totalPrice');
-    const productPrice = 850000;
-    const discount = 482200;
     const courierFee = 30000;
 
     function updateTotalPrice() {

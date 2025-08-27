@@ -13,4 +13,5 @@ urlpatterns = [
    path('api/kategoriyalar/', kategoriya_api, name='kategoriya_api'),
    path('mahsulot_json/<int:id>/', mahsulot_json, name='mahsulot_json'),
    path('mahsulotlar/ochirish/<int:id>/', mahsulot_ochirish, name='mahsulot_ochirish'),
+    path('delete-carousel-image/<int:image_id>/', delete_carousel_image, name='delete_carousel_image'),
 ]
